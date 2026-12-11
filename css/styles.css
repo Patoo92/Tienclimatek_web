@@ -1376,6 +1376,10 @@
     z-index: 21;
     transition: width linear;
   }
+  /* El atributo [hidden] debe ganar a los display:flex de las clases */
+  .hero-carousel-btn[hidden],
+  .hero-carousel-dots[hidden],
+  .hero-carousel-progress[hidden] { display: none !important; }
 
   /* ═══ FLOATING FORM ══════════════════════════════════════════════════ */
   .floating-form {
