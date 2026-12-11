@@ -73,6 +73,15 @@
     const TOTAL = track.children.length;
     if (!TOTAL) return;
 
+    // Con una sola diapositiva no tiene sentido mostrar controles ni autoavanzar
+    const single = TOTAL < 2;
+    if (single) {
+      if (prevBtn)  prevBtn.hidden = true;
+      if (nextBtn)  nextBtn.hidden = true;
+      if (dotsWrap) dotsWrap.hidden = true;
+      if (progress) progress.hidden = true;
+    }
+
     const dots = [];
     for (let i = 0; i < TOTAL; i++) {
       const d = document.createElement('div');
@@ -92,7 +101,7 @@
 
     function restartProgress() {
       clearTimeout(progTimer);
-      if (!progress) return;
+      if (single || !progress) return;
       progress.style.transition = 'none';
       progress.style.width = '0%';
       void progress.offsetWidth;
