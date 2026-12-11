@@ -42,23 +42,6 @@
   };
   const t = isEU ? i18n.eu : i18n.es;
 
-  /* ─── RECAPTCHA v3 HELPER ──────────────────────────────────────── */
-  const RECAPTCHA_SITE_KEY = '6Ld-G4wtAAAAAIsY_eFCt7S6mz2q8L70gVXt87Tq'; // Reemplazar con tu site key
-
-  function getRecaptchaToken(action) {
-    return new Promise((resolve, reject) => {
-      if (typeof grecaptcha === 'undefined' || !grecaptcha.execute) {
-        resolve(''); // Si reCAPTCHA no está disponible, envía sin token
-        return;
-      }
-      grecaptcha.ready(() => {
-        grecaptcha.execute(RECAPTCHA_SITE_KEY, { action })
-          .then(token => resolve(token))
-          .catch(() => resolve(''));
-      });
-    });
-  }
-
   /* ─── HERO CAROUSEL ──────────────────────────────────────────── */
   (function () {
     const INTERVAL = 4000;
@@ -226,9 +209,7 @@
         btn.disabled = true;
         btn.textContent = t.sending;
         try {
-          const token = await getRecaptchaToken('floating_form');
           const formData = new FormData(ffForm);
-          if (token) formData.append('g-recaptcha-response', token);
           const r = await fetch(ffForm.action, { method: 'POST', body: formData, headers: { 'Accept': 'application/json' } });
           if (r.ok) {
             ffForm.reset();
@@ -414,9 +395,7 @@
       btn.disabled = true;
 
       try {
-        const token = await getRecaptchaToken('contact_form');
         const formData = new FormData(contactForm);
-        if (token) formData.append('g-recaptcha-response', token);
         const response = await fetch(contactForm.action, {
           method: 'POST',
           body: formData,
