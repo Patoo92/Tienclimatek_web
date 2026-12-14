@@ -279,6 +279,8 @@
     padding: 8px 20px;
   }
   .logo-img { height: 60px; width: auto; display: block; }
+  .brand-logo { display: inline-flex; align-items: center; }
+  .brand-logo img { display: block; }
 
   /* ─── PHONE NUMBERS IN NAV (deprecated - removed from HTML) ─── */
   .nav-phone { display: none !important; }
@@ -807,7 +809,7 @@
 
   /* Info bar */
   .contact-infobar {
-    background: var(--blue);
+    background: #146EB4;
     padding: 18px 80px;
   }
   .contact-infobar-inner {
@@ -824,7 +826,7 @@
   }
   .infobar-label {
     font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
-    color: rgba(255,255,255,0.7); font-weight: 600; margin: 0 0 2px 0;
+    color: #EAF4FF; font-weight: 600; margin: 0 0 2px 0;
   }
   .infobar-link {
     color: white; text-decoration: none; font-weight: 600;
@@ -1380,6 +1382,68 @@
   .hero-carousel-btn[hidden],
   .hero-carousel-dots[hidden],
   .hero-carousel-progress[hidden] { display: none !important; }
+
+  /* ═══ HERO INTRO / H1 ══════════════════════════════════════════════════ */
+  .hero-intro {
+    background: var(--dark);
+    padding: 48px 32px 56px;
+  }
+  .hero-intro-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .hero-intro .section-tag { justify-content: center; }
+  .hero-intro-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(32px, 4.4vw, 58px);
+    line-height: 1.04;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--off-white);
+    margin: 0 0 18px;
+  }
+  .hero-intro-desc {
+    max-width: 780px;
+    margin: 0 auto 26px;
+    color: var(--text-muted);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+  .hero-intro-actions {
+    display: flex;
+    gap: 22px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .hero-intro-trust {
+    display: flex;
+    gap: 12px 28px;
+    justify-content: center;
+    flex-wrap: wrap;
+    list-style: none;
+    margin: 28px 0 0;
+    padding: 0;
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+  .hero-intro-trust li { display: inline-flex; align-items: center; gap: 8px; }
+  .hero-intro-trust li::before {
+    content: '';
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--yellow);
+    flex-shrink: 0;
+  }
+  @media (max-width: 640px) {
+    .hero-intro { padding: 34px 18px 40px; }
+    .hero-intro .section-tag { font-size: 9px; letter-spacing: 3px; }
+    .hero-intro-desc { font-size: 15px; }
+    .hero-intro-actions { flex-direction: column; align-items: stretch; }
+    .hero-intro-actions .btn-primary { width: 100%; }
+    .hero-intro-actions .btn-secondary { justify-content: center; }
+  }
 
   /* ═══ FLOATING FORM ══════════════════════════════════════════════════ */
   .floating-form {
