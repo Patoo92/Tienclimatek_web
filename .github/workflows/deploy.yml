@@ -1,27 +1,3 @@
 name: Deploy a producción
-
 on: workflow_dispatch
-
-jobs:
-  deploy:
-      runs-on: ubuntu-latest
-          steps:
-                - name: Checkout
-                        uses: actions/checkout@v4
-
-                              - name: Deploy vía FTPS
-                                      uses: SamKirkland/FTP-Deploy-Action@v4.4.0
-                                              with:
-                                                        server: ${{ secrets.FTP_HOST }}
-                                                                  username: ${{ secrets.FTP_USER }}
-                                                                            password: ${{ secrets.FTP_PASSWORD }}
-                                                                                      protocol: ftps
-                                                                                                port: 2221
-                                                                                                          server-dir: ./
-                                                                                                                    security: strict
-                                                                                                                              exclude: |
-                                                                                                                                          **/.git*
-                                                                                                                                                      **/.git*/**
-                                                                                                                                                                  **/.htaccess
-                                                                                                                                                                              README.md
-                                                                                                                                                                              
+jobs: {deploy: {runs-on: ubuntu-latest, steps: [{name: Checkout, uses: actions/checkout@v4}, {name: Deploy vía FTPS, uses: SamKirkland/FTP-Deploy-Action@v4.4.0, with: {server: "${{ secrets.FTP_HOST }}", username: "${{ secrets.FTP_USER }}", password: "${{ secrets.FTP_PASSWORD }}", protocol: ftps, port: 2221, server-dir: "./", security: strict, exclude: "**/.git*\n**/.git*/**\n**/.htaccess\nREADME.md"}}]}}
